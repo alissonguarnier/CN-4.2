@@ -5,8 +5,7 @@ def test_health_retorna_aluno_id():
     resposta = app.test_client().get("/health")
 
     assert resposta.status_code == 200
-    # Falha proposital (Lab 2): o valor correto e "aluno-6975"
-    assert resposta.get_json() == {"status": "ok", "aluno_id": "aluno-0000"}
+    assert resposta.get_json() == {"status": "ok", "aluno_id": "aluno-6975"}
 
 
 def test_put_item_sem_nome_retorna_400():
