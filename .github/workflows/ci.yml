@@ -1,0 +1,24 @@
+name: CI - aluno-6975
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: testes (aluno-6975)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: minha-app-cloud
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Rodar testes (aluno-6975)
+        run: python -m pytest -v
